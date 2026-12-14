@@ -34,6 +34,7 @@ export function Motion() {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
       if (dead) return;
       gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
       // Line-drawing and pause-when-off-screen only need to know what is visible.
       const io = new IntersectionObserver(
@@ -79,7 +80,8 @@ export function Motion() {
         if (!flow || flow.offsetHeight > window.innerHeight - NAV - 24) return;
         const count = flow.querySelectorAll('.flow-steps li').length;
         let last = -1;
-        ScrollTrigger.create({
+        flow.classList.add('flow-pinned');
+        const st = ScrollTrigger.create({
           trigger: flow,
           start: `top ${NAV + 16}px`,
           end: `+=${count * 300}`,
@@ -92,21 +94,11 @@ export function Motion() {
             window.dispatchEvent(new CustomEvent('flow:scrub', { detail: { step } }));
           },
         });
+        return () => { st.kill(); flow.classList.remove('flow-pinned'); };
       });
 
       mm.add('(min-width: 0px)', () => {
         const ctx = gsap.context(() => {
-          // Screenshots below the fold are unmasked as they arrive.
-          document.querySelectorAll<HTMLElement>('main .shot-frame').forEach((f) => {
-            if (f.closest('.hero, .flow, .sim, .phero') || !below(f, 1)) return;
-            const img = f.querySelector('img');
-            f.classList.add('fx-mask');
-            gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 88%', once: true } })
-              .to(f, { clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.1, ease: 'power3.inOut', clearProps: 'clipPath' })
-              .to(img, { scale: 1, duration: 1.4, ease: EASE, clearProps: 'transform' }, 0)
-              .add(() => f.classList.remove('fx-mask'));
-          });
-
           // Lists and grids arrive one item after another.
           document.querySelectorAll<HTMLElement>('main .caps, main .trades, main .index, main .pairs, main .plans, main .steps').forEach((list) => {
             if (!below(list)) return;

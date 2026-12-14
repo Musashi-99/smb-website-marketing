@@ -83,7 +83,8 @@ export const products: ProductPage[] = [
       { title: 'A ledger of every movement', body: 'Sales, receipts, adjustments and transfers, with reason codes for manual changes.', ids: ['C1'] },
       { title: 'Recipes', body: 'Set an item up as a recipe and selling it deducts its ingredients. Unit conversions let you buy in one unit and use another.', ids: ['B3', 'B4'] },
       { title: 'Counts and wastage', body: 'Count, review and post the variance. Log losses by reason with their estimated cost.', ids: ['C5', 'C7'] },
-      { title: 'Reorder suggestions', body: 'Based on recent usage, open orders and supplier lead time, then turned into purchase orders in a click.', ids: ['C3', 'C4'] },
+      { title: 'Reorder suggestions', body: 'Based on recent usage, open orders and supplier lead time, then turned into purchase orders in a click.', ids: ['C3'] },
+      { title: 'Stock alerts and unit costs', body: 'Low-stock and safety-stock alerts you can acknowledge or resolve, plus average and last purchase cost with a check for outlier prices.', ids: ['C4', 'C2'] },
     ],
     gallery: [
       { shot: 'stock-moves', title: 'See why the number changed', body: 'Filter movements by type, reference or product.', alt: 'Inventory transactions listing sales with quantity changes' },
@@ -124,6 +125,8 @@ export const products: ProductPage[] = [
       { title: 'Purchase orders with approval limits', body: 'Draft, approve, send, receive and close. Orders above a limit go to a higher approver.', ids: ['D4', 'D6'] },
       { title: 'Goods receipt', body: 'Record accepted and rejected quantities with reasons as the delivery arrives.', ids: ['D5'] },
       { title: 'Three-way matching', body: 'Bill, order and receipt are compared. Mismatches are disputed, not silently paid.', ids: ['D7'] },
+      { title: 'Vendor directory', body: 'Contacts, payment terms, lead time and the products each vendor supplies, with prices. Import your list from a spreadsheet.', ids: ['D1'] },
+      { title: 'Approvals inbox', body: 'Anything that needs a second or higher approver lands in one place.', ids: ['D6'] },
       { title: 'Payables, returns and savings', body: 'See what is due and overdue, track vendor credits, and spot items another vendor supplies for less.', ids: ['D8', 'D9', 'D10'] },
     ],
     gallery: [
@@ -164,6 +167,8 @@ export const products: ProductPage[] = [
       { title: 'Branch scope', body: 'Limit a role to the locations a person works in.', ids: ['A6', 'J1'] },
       { title: 'Approval limits', body: 'Purchase orders have approval ceilings, and people cannot approve their own requests.', ids: ['A6', 'D6'] },
       { title: 'Audit log', body: 'Who did what and when, with filters and CSV export.', ids: ['H4'] },
+      { title: 'Attendance', body: 'Staff clock in and out against the live register session, and hours are logged.', ids: ['H2'] },
+      { title: 'Task board', body: 'A kanban board for jobs, linked to business records such as orders.', ids: ['J5'] },
       { title: 'Safer sign-in', body: 'Owners and admins use multi-factor authentication. Active device sessions can be revoked.', ids: ['A3', 'A5'] },
     ],
     gallery: [
@@ -234,7 +239,7 @@ export const products: ProductPage[] = [
       { title: 'Dashboard', body: 'Revenue, orders, average order value and cash in drawer, compared with the previous period.', ids: ['I1'] },
       { title: '22 reports', body: 'Sales, finance and tax, inventory and purchasing, with export.', ids: ['I2'] },
       { title: 'Accounting views', body: 'Income summary, balance sheet, journals and chart of accounts.', ids: ['I4'] },
-      { title: 'Expenses', body: 'Log and categorise spend next to your sales.', ids: ['I3'] },
+      { title: 'Expenses and tax rates', body: 'Log and categorise spend next to your sales. Set tax rates per jurisdiction, with a default per branch.', ids: ['I3', 'B7'] },
       {
         title: 'Export for your accountant',
         body: features.namedAccountingExports

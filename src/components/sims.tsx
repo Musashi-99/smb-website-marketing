@@ -85,6 +85,7 @@ function Frame({
   children,
   rootRef,
   label,
+  about,
 }: {
   title: string;
   caption: string;
@@ -95,6 +96,7 @@ function Frame({
   children: ReactNode;
   rootRef: RefObject<HTMLDivElement | null>;
   label: string;
+  about: string;
 }) {
   return (
     <div className="sim" ref={rootRef} data-stage={stage} data-done={finished}>
@@ -102,6 +104,7 @@ function Frame({
         <span className="sim-title">{title}</span>
         <span className="sim-tag">Illustration · sample data</span>
       </div>
+      <p className="sim-about"><strong>What this shows.</strong> {about}</p>
       <div className="sim-body" role="group" aria-label={label}>{children}</div>
       <div className="sim-foot">
         <p className="sim-cap" role="status" aria-live="polite" key={stage}>
@@ -142,7 +145,7 @@ export function PosSim() {
   const paid = st >= 4;
   const sold = paid ? 1 : 0;
   return (
-    <Frame rootRef={s.ref} title="Point of sale" label="point of sale" caption={POS_CAP[st]} stage={st} count={5} onReplay={s.replay} finished={s.finished}>
+    <Frame rootRef={s.ref} title="Point of sale" label="point of sale" about="The counter screen. A cashier adds items, sees the total, takes payment and issues a receipt. Stock only drops once the sale is paid." caption={POS_CAP[st]} stage={st} count={5} onReplay={s.replay} finished={s.finished}>
       <div className="pos">
         <ul className="pos-tiles" aria-label="Products">
           <li data-hot={st === 1}>
@@ -214,7 +217,7 @@ export function InventorySim() {
   const q = INV_QTY[st];
   const low = q < 8;
   return (
-    <Frame rootRef={s.ref} title="Inventory · Koramangala" label="inventory" caption={INV_CAP[st]} stage={st} count={7} onReplay={s.replay} finished={s.finished}>
+    <Frame rootRef={s.ref} title="Inventory · Koramangala" label="inventory" about="How SMB Ops watches stock for you. Each item has a reorder point; when stock falls below it, the item is flagged and a reorder is suggested." caption={INV_CAP[st]} stage={st} count={7} onReplay={s.replay} finished={s.finished}>
       <div className="inv">
         <ul className="inv-rows">
           <li data-low={low}>
@@ -266,7 +269,7 @@ export function ProcureSim() {
   const s = useStages([1200, 1200, 1400, 1700, 1500, 0], 'purchasing');
   const st = s.stage;
   return (
-    <Frame rootRef={s.ref} title="Purchasing" label="purchasing" caption={BUY_CAP[st]} stage={st} count={6} onReplay={s.replay} finished={s.finished}>
+    <Frame rootRef={s.ref} title="Purchasing" label="purchasing" about="How buying works from request to payment. Each step creates a record, and the supplier bill is checked against the order and the delivery before it is paid." caption={BUY_CAP[st]} stage={st} count={6} onReplay={s.replay} finished={s.finished}>
       <div className="buy">
         <ol className="buy-track" aria-label="Stages">
           {['Requisition', 'Approved', 'Purchase order', 'Delivery', 'Stock', 'Matched'].map((n, i) => (
@@ -307,11 +310,11 @@ export function ProcureSim() {
 
 export type TrackStage = { label: string; caption: string; sub?: string };
 
-export function TrackSim({ id, title, label, stages, block }: { id: string; title: string; label: string; stages: TrackStage[]; block?: { at: number; text: string } }) {
+export function TrackSim({ id, title, label, about, stages, block }: { id: string; title: string; label: string; about: string; stages: TrackStage[]; block?: { at: number; text: string } }) {
   const s = useStages(stages.map((_, i) => (i === stages.length - 1 ? 0 : 1500)), id);
   const st = s.stage;
   return (
-    <Frame rootRef={s.ref} title={title} label={label} caption={stages[st].caption} stage={st} count={stages.length} onReplay={s.replay} finished={s.finished}>
+    <Frame rootRef={s.ref} title={title} label={label} about={about} caption={stages[st].caption} stage={st} count={stages.length} onReplay={s.replay} finished={s.finished}>
       <div className="trk">
         <ol className="trk-line" style={{ ['--n' as string]: stages.length }}>
           {stages.map((g, i) => (
@@ -348,7 +351,7 @@ export function TransferSim() {
   const to = st >= 4 ? 22 : 12;
   const status = ['Requested', 'Approved', 'Dispatched', 'In transit', 'Received'][st];
   return (
-    <Frame rootRef={s.ref} title="Stock transfer" label="branch stock transfer" caption={TR_CAP[st]} stage={st} count={5} onReplay={s.replay} finished={s.finished}>
+    <Frame rootRef={s.ref} title="Stock transfer" label="branch stock transfer" about="Moving stock between your own branches. Each branch's count changes at the right step, so both stay accurate." caption={TR_CAP[st]} stage={st} count={5} onReplay={s.replay} finished={s.finished}>
       <div className="xfer">
         <div className="br" data-pulse={st === 2}>
           <p className="sim-label">MG Road</p>
@@ -378,7 +381,7 @@ export function AnalyticsSim() {
     <Frame
       rootRef={s.ref}
       title="Dashboard"
-      label="analytics"
+      label="analytics" about="The dashboard reads from the same records as your sales, so revenue, order count and average order value are never typed in twice."
       caption={go ? 'Revenue, orders and average order value are read from the same records.' : 'Figures start empty and fill as orders are read in.'}
       stage={s.stage}
       count={2}
@@ -436,9 +439,9 @@ export function Sim({ kind }: { kind: SimKind }) {
     case 'purchasing': return <ProcureSim />;
     case 'transfer': return <TransferSim />;
     case 'analytics': return <AnalyticsSim />;
-    case 'approvals': return <TrackSim id="approvals" title="Purchase approval" label="approval" stages={APPROVAL_STAGES} block={{ at: 1, text: 'Blocked: you cannot approve your own request' }} />;
-    case 'fulfilment': return <TrackSim id="fulfilment" title="Order fulfilment" label="order fulfilment" stages={FULFIL_STAGES} />;
-    case 'loyalty': return <TrackSim id="loyalty" title="Loyalty tiers" label="loyalty tiers" stages={LOYALTY_STAGES} />;
+    case 'approvals': return <TrackSim id="approvals" title="Purchase approval" label="approval" about="Approval limits keep spending in check. A request goes to a manager, and if it is over the limit it goes up to the owner. Every decision is recorded." stages={APPROVAL_STAGES} block={{ at: 1, text: 'Blocked: you cannot approve your own request' }} />;
+    case 'fulfilment': return <TrackSim id="fulfilment" title="Order fulfilment" label="order fulfilment" about="Orders from your own online store arrive through the Storefront API and move across a fulfilment board, from new to closed." stages={FULFIL_STAGES} />;
+    case 'loyalty': return <TrackSim id="loyalty" title="Loyalty tiers" label="loyalty tiers" about="Customers move up tiers as they collect points. A higher tier earns points faster. Tier names, thresholds and multipliers shown are the built-in defaults." stages={LOYALTY_STAGES} />;
   }
 }
 

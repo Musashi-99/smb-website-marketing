@@ -325,6 +325,7 @@ li[data-state='on'] .flow-num { background: var(--orange); border-color: var(--o
   /* Fill the last row whatever the count. */
   .caps li:nth-child(4):nth-last-child(2), .caps li:nth-child(5):last-child { grid-column: span 3; }
   .caps li:nth-child(4):last-child { grid-column: span 6; }
+  .caps li:nth-child(7):last-child { grid-column: span 6; }
 }
 .rows { display: grid; gap: clamp(56px, 7vw, 96px); }
 .row { display: grid; gap: 22px; align-items: center; }
@@ -531,9 +532,6 @@ li[data-state='on'] .flow-num { background: var(--orange); border-color: var(--o
 .js .steps li::after { transform-origin: left; transform: scaleX(0); transition: transform 0.9s var(--ease) calc(var(--k, 0) * 120ms); }
 .js .steps[data-inview] li::after { transform: none; }
 
-/* Screenshots: masked reveal (Motion.tsx sets the start state only for below-the-fold frames) */
-.fx-mask { clip-path: inset(0 0 100% 0 round 14px); }
-.fx-mask img { transform: scale(1.08); }
 
 /* Drawer open */
 @media (prefers-reduced-motion: no-preference) { .drawer { animation: fadeup 0.35s var(--ease) both; } }
@@ -546,6 +544,9 @@ li[data-state='on'] .flow-num { background: var(--orange); border-color: var(--o
 .sim-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); background: #fcfcfd; }
 .sim-title { font-weight: 600; color: var(--ink); font-size: 0.9rem; }
 .sim-tag { font: 500 0.7rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.sim-about { margin: 0; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 0.88rem; color: var(--body); }
+.sim-about strong { color: var(--ink); }
+.match > .sim-about, .roles-panel > .sim-about, .branch > .sim-about { padding: 0 0 12px; border: 0; }
 .sim-body { padding: clamp(16px, 3vw, 28px); min-height: 0; }
 .sim-foot { display: flex; gap: 12px 20px; justify-content: space-between; align-items: center; padding: 12px 18px; border-top: 1px solid var(--line); background: #fcfcfd; }
 .sim-cap { margin: 0; font-size: 0.92rem; color: var(--ink); }
@@ -713,8 +714,34 @@ li[data-state='on'] .flow-num { background: var(--orange); border-color: var(--o
 .notice-error { animation: shake 0.5s both; }
 
 /* Pinned story (desktop only, set by Motion.tsx) */
-.flow-pinned .flow-steps button { transition: background 0.3s, border-color 0.3s; }
+.flow-pinned .flow-screen { position: static; }
+.flow-stack { display: grid; }
+.flow-pane { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.35s var(--ease), visibility 0s 0.35s; }
+.flow-pane[data-on='true'] { opacity: 1; visibility: visible; transition-delay: 0s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Audit fixes: persona strip, more-capabilities grid, larger stock screenshot */
+@media (min-width: 900px) { .pillar-stock .split { grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); } }
+.people { display: grid; gap: 0; border-top: 1px solid var(--line); margin-top: 40px; }
+.people li { border-bottom: 1px solid var(--line); }
+.people a { display: block; padding: 22px 0; text-decoration: none; height: 100%; }
+.people strong { display: block; color: var(--ink); font-size: 1.1rem; letter-spacing: -0.015em; }
+.people p { margin: 6px 0 12px; font-size: 0.95rem; }
+.people span { color: var(--orange-ink); font-weight: 600; font-size: 0.9rem; display: inline-flex; gap: 6px; align-items: center; }
+.people a:hover strong { color: var(--orange-ink); }
+@media (min-width: 640px) { .people { grid-template-columns: repeat(2, 1fr); column-gap: 40px; } }
+@media (min-width: 1000px) { .people { grid-template-columns: repeat(5, 1fr); column-gap: 28px; } }
+.more { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; margin-top: 36px; }
+.more li { background: var(--surface); }
+.more a { display: block; padding: 24px 26px; text-decoration: none; height: 100%; }
+.more strong { display: block; color: var(--ink); letter-spacing: -0.012em; }
+.more p { margin: 6px 0 0; font-size: 0.93rem; }
+.more a:hover strong { color: var(--orange-ink); }
+.more em { font-style: normal; font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted, #6b7280); }
+@media (min-width: 700px) { .more { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .more { grid-template-columns: repeat(3, 1fr); } }
+.match > .sim-about { color: var(--on-dark-2); }
+.match > .sim-about strong { color: var(--on-dark); }

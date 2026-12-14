@@ -24,7 +24,7 @@ export function PageHero({ eyebrow, title, summary, children, actions = true }: 
           {actions && (
             <div className="actions">
               <Cta href={getStarted.href} external={getStarted.external} event="cta_get_started">{getStarted.label}</Cta>
-              <Cta href="/contact/" variant="secondary" event="cta_contact">Talk to us</Cta>
+              {getStarted.external && <Cta href="/contact/" variant="secondary" event="cta_contact">Talk to us</Cta>}
             </div>
           )}
         </div>
@@ -45,7 +45,7 @@ export function CtaBand({ title = 'Bring your business operations together.', bo
           {site.demoUrl ? (
             <Cta href={site.demoUrl} external variant="secondary" event="cta_demo">Book a demo</Cta>
           ) : (
-            <Cta href="/contact/" variant="secondary" event="cta_contact">Talk to us</Cta>
+            <Cta href="/product/" variant="secondary" event="cta_explore">Explore the platform</Cta>
           )}
         </div>
       </div>

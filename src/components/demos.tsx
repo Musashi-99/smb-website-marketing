@@ -1,5 +1,5 @@
 'use client';
-import { AnimatePresence, m, useInView, useReducedMotion } from 'framer-motion';
+import { useInView, useReducedMotion } from 'framer-motion';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { track } from './analytics';
 import { Check, Cross, Dash } from './icons';
@@ -66,17 +66,12 @@ export function Workflow({ screens }: { screens: ReactNode[] }) {
         <p className="flow-record">
           <span>Record created</span> {STEPS[step].record}
         </p>
-        <AnimatePresence mode="wait" initial={false}>
-          <m.div
-            key={step}
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            {screens[step]}
-          </m.div>
-        </AnimatePresence>
+        {/* Every screen stays mounted and stacked, so each image is already loaded and decoded when its step comes up. */}
+        <div className="flow-stack">
+          {screens.map((sc, i) => (
+            <div key={i} className="flow-pane" data-on={i === step} aria-hidden={i !== step}>{sc}</div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -92,6 +87,7 @@ export function ThreeWayMatch() {
   ];
   return (
     <div className="match">
+      <p className="sim-about"><strong>What this shows.</strong> Before a supplier bill is paid, SMB Ops compares it with what you ordered and what arrived. Try the button to see a mismatch being held, then corrected.</p>
       <table>
         <caption className="sr-only">Comparison of purchase order, goods receipt and supplier bill</caption>
         <thead>
@@ -140,6 +136,7 @@ export function RoleSwitcher({ owner, cashier }: { owner: ReactNode; cashier: Re
   return (
     <div className="roles">
       <div className="roles-panel">
+        <p className="sim-about"><strong>What this shows.</strong> Every person gets a role that decides what they can do. Switch between Owner and Cashier to compare.</p>
         <div className="seg" role="group" aria-label="Preview access as">
           {(['Owner', 'Cashier'] as const).map((r) => (
             <button key={r} type="button" aria-pressed={role === r} onClick={() => { setRole(r); track('role_preview', { role: r }); }}>
@@ -187,6 +184,7 @@ export function BranchSwitcher() {
   const b = BRANCHES[branch];
   return (
     <div className="branch">
+      <p className="sim-about"><strong>What this shows.</strong> The same transfer looks different at each end. Pick a branch to see its side.</p>
       <div className="seg" role="group" aria-label="Selected branch">
         {(Object.keys(BRANCHES) as (keyof typeof BRANCHES)[]).map((k) => (
           <button key={k} type="button" aria-pressed={branch === k} onClick={() => { setBranch(k); track('branch_preview', { branch: k }); }}>

@@ -14,7 +14,11 @@ export function Reveal({ children, className }: { children: ReactNode; className
     return inView(
       el,
       () => {
-        animate(el, { opacity: 1, transform: 'translateY(0px)' }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+        // Hand the element back to the stylesheet when done, so no stale transform or layer is left behind.
+        animate(el, { opacity: 1, transform: 'translateY(0px)' }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] }).then(() => {
+          el.style.removeProperty('opacity');
+          el.style.removeProperty('transform');
+        });
       },
       { amount: 0.08 },
     );

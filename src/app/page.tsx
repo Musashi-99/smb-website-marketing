@@ -17,6 +17,23 @@ export const metadata = meta({ title: `${site.name}: ${site.tagline}`, descripti
 /** Old single-page-app links looked like /#/pos. Send them to the new page. */
 const legacy = `(function(){var h=location.hash;if(h.indexOf('#/')!==0)return;var m={product:'product/',pos:'product/point-of-sale/',catalog:'product/inventory/',inventory:'product/inventory/',purchasing:'product/purchasing/',invoices:'product/purchasing/',customers:'product/loyalty/','online-store':'product/online-selling/',staff:'product/control/',reports:'product/reports-and-accounting/',accounting:'product/reports-and-accounting/',pricing:'pricing/',security:'security/',start:'contact/',industries:'for/retail/'};var p=h.slice(2).split('/');var t=m[p[0]];if(p[0]==='industries'&&p[1])t=/restaurant|cafe/.test(p[1])?'for/food-and-beverage/':/jewel/.test(p[1])?'for/jewellery/':/wholesale/.test(p[1])?'for/wholesale/':'for/retail/';if(t)location.replace(location.pathname+t)})()`;
 
+const people = [
+  { who: 'Business owners', line: 'See revenue, cash and losses without asking. Set who can do what.', href: '/product/control/' },
+  { who: 'Store and restaurant managers', line: 'Know what is low, raise the order, move stock between branches.', href: '/product/inventory/' },
+  { who: 'Inventory managers', line: 'A ledger behind every number, counts, wastage and recipes.', href: '/product/inventory/' },
+  { who: 'Purchasing and finance', line: 'Request to payment, with the bill checked against what arrived.', href: '/product/purchasing/' },
+  { who: 'Cashiers', line: 'A focused counter: sell, take payment, close the drawer.', href: '/product/point-of-sale/' },
+];
+
+const more = [
+  { name: 'Online selling', note: 'Needs a developer', line: 'A Storefront API and fulfilment board that sell from the same stock as your counter.', href: '/product/online-selling/' },
+  { name: 'Invoice and receipt designs', note: '11 designs', line: 'Layouts by trade, with your logo and colour.', href: '/for/jewellery/' },
+  { name: 'Spreadsheet import', note: 'Products and vendors', line: 'Validate rows before anything is saved, then import.', href: '/for/retail/' },
+  { name: 'Attendance and task board', note: 'Staff', line: 'Clock in against the register session; track jobs on a kanban board.', href: '/product/control/' },
+  { name: 'Expenses and accounting export', note: 'Books', line: 'Log spend, review income and journals, export for your accountant.', href: '/product/reports-and-accounting/' },
+  { name: 'Customers and loyalty', note: 'Five tiers', line: 'Profiles, points, coupons and promotions that apply at the till.', href: '/product/loyalty/' },
+];
+
 const chain = [
   { name: 'Sales', line: 'A sale lowers stock.' },
   { name: 'Inventory', line: 'Low stock raises an order.' },
@@ -89,6 +106,25 @@ export default function Home() {
               ))}
             </ol>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="sec sec-tight" aria-labelledby="people">
+        <div className="wrap">
+          <SectionHead center id="people" title="Built for the people who run the day.">
+            Each role gets the part of SMBOps that matters to the job.
+          </SectionHead>
+          <ul className="people">
+            {people.map((p) => (
+              <li key={p.who}>
+                <Link href={p.href}>
+                  <strong>{p.who}</strong>
+                  <p>{p.line}</p>
+                  <span>Read more <Arrow /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -247,6 +283,25 @@ export default function Home() {
             <Shot id="branches" label="Branches" alt="Branches page with two active locations" />
             <Shot id="transfer" label="Stock transfer" alt="Dispatched stock transfer from MG Road to Vaishali Nagar" />
           </Reveal>
+        </div>
+      </section>
+
+      <section className="sec" aria-labelledby="more">
+        <div className="wrap">
+          <SectionHead center id="more" title="And the details that make it usable.">
+            Smaller capabilities that save real time. The FAQ lists what SMBOps does not do.
+          </SectionHead>
+          <ul className="more">
+            {more.map((m) => (
+              <li key={m.name}>
+                <Link href={m.href}>
+                  <em>{m.note}</em>
+                  <strong>{m.name}</strong>
+                  <p>{m.line}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
