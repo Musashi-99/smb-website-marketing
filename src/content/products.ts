@@ -90,6 +90,7 @@ export const products: ProductPage[] = [
       { shot: 'stock-moves', title: 'See why the number changed', body: 'Filter movements by type, reference or product.', alt: 'Inventory transactions listing sales with quantity changes' },
       { shot: 'stock-take', title: 'Count, compare, correct', body: 'The variance report shows what is short or over and what it is worth before you approve.', alt: 'Approved stock take with count accuracy, short items and net variance value' },
       { shot: 'wastage', title: 'Put a cost on losses', body: 'Spillage, damage, spoilage and over-production, by reason and by product.', alt: 'Wastage report with total cost and charts by reason and product' },
+      { shot: 'unit-costs', title: 'Know what each item costs', body: 'Average and last purchase cost, with a typical range so odd prices stand out.', alt: 'Unit costs tab with average cost, last bought price and a looks right status per item' },
       { shot: 'reorder-filters', title: 'Tune the reorder view', body: 'Choose the usage window and supplier, and show only what is due.', alt: 'Reorder suggestion filters with usage windows from 7 to 90 days' },
     ],
     steps: [
@@ -132,6 +133,7 @@ export const products: ProductPage[] = [
     gallery: [
       { shot: 'requisition', title: 'Start with a request', body: 'An approved requisition converts into an order and keeps the link.', alt: 'Approved purchase requisition converted to a purchase order' },
       { shot: 'po', title: 'Follow the order', body: 'Status, value, amount due and the next step on one screen.', alt: 'Received purchase order with a prompt to capture the vendor bill' },
+      { shot: 'vendors', title: 'Know your suppliers', body: 'Contacts, payment terms and lead time for every vendor, with import from a spreadsheet.', alt: 'Vendor directory with contact details, payment terms of net 15 and lead times' },
       { shot: 'match-rules', title: 'Set your own tolerance', body: 'Decide how far quantity and price may differ before a bill is flagged.', alt: 'Three-way match tolerance settings for quantity and price' },
     ],
     steps: [
@@ -174,6 +176,8 @@ export const products: ProductPage[] = [
     gallery: [
       { shot: 'roles', title: 'Compare roles at a glance', body: 'Scope, permission count and who holds each role.', alt: 'List of roles with permission counts from 202 for the owner to 21 for staff' },
       { shot: 'audit', title: 'Read the record', body: 'Filter by type and date, then export.', alt: 'Audit log listing logins and records created' },
+      { shot: 'attendance', title: 'Clock in against the register', body: 'Who is on shift now, who has not clocked in, and hours logged for the session.', alt: 'Attendance page showing a live register session, staff on shift and a clock in button' },
+      { shot: 'pm-board', title: 'Keep jobs on a board', body: 'Tasks linked to business records, with owners, due dates and priority.', alt: 'Task board with backlog, to do, in progress, review and completed columns' },
     ],
     steps: [
       { title: 'Invite your team', body: 'Each person gets their own login.' },
@@ -250,6 +254,7 @@ export const products: ProductPage[] = [
     ],
     gallery: [
       { shot: 'performance', title: 'Know what sells', body: 'Revenue, units, top seller and estimated margin.', alt: 'Product performance summary with top seller and estimated margin' },
+      { shot: 'tax-rates', title: 'Set tax once', body: 'Rates by jurisdiction with a default per branch, applied at checkout.', alt: 'Tax rates page with a configured GST rate and a default rate per branch' },
       { shot: 'export', title: 'Export by period', body: 'Pick the destination format and keep a history of what was sent.', alt: 'Accounting export tab with CSV selected and an export history table' },
     ],
     steps: [

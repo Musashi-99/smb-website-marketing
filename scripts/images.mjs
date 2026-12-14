@@ -41,6 +41,11 @@ const CROPS = {
   'online-orders': ['63-current-online-store', [276, 400, 1424, 868]],
   'api-reference': ['142-current-tab-online-store-api-reference', [284, 622, 1416, 892]],
   templates: ['50-current-invoice-templates', [284, 288, 1432, 896]],
+  vendors: ['31-current-vendors', [284, 76, 1432, 890]],
+  attendance: ['68-current-attendance', [284, 76, 1432, 890]],
+  'pm-board': ['72-current-pm-board', [284, 76, 1432, 890]],
+  'unit-costs': ['22-current-unit-costs', [284, 76, 1432, 890]],
+  'tax-rates': ['18-current-tax-rates', [284, 76, 1432, 890]],
 };
 
 // Phone crops: a tighter region of the same capture, so interface text stays readable.
@@ -72,6 +77,11 @@ const PHONE = {
   'online-orders': ['63-current-online-store', [284, 400, 900, 660]],
   'api-reference': ['142-current-tab-online-store-api-reference', [284, 622, 900, 892]],
   templates: ['50-current-invoice-templates', [292, 572, 1048, 896]],
+  vendors: ['31-current-vendors', [284, 76, 900, 640]],
+  attendance: ['68-current-attendance', [284, 76, 900, 640]],
+  'pm-board': ['72-current-pm-board', [284, 76, 900, 640]],
+  'unit-costs': ['22-current-unit-costs', [284, 76, 900, 640]],
+  'tax-rates': ['18-current-tax-rates', [284, 76, 900, 640]],
 };
 for (const [id, def] of Object.entries(PHONE)) CROPS[`${id}-mobile`] = def;
 

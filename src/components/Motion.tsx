@@ -83,7 +83,7 @@ export function Motion() {
         flow.classList.add('flow-pinned');
         const st = ScrollTrigger.create({
           trigger: flow,
-          start: `top ${NAV + 16}px`,
+          start: `center center+=${Math.round(NAV / 2)}`,
           end: `+=${count * 300}`,
           pin: true,
           anticipatePin: 1,

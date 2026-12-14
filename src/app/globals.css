@@ -745,3 +745,11 @@ li[data-state='on'] .flow-num { background: var(--orange); border-color: var(--o
 @media (min-width: 1000px) { .more { grid-template-columns: repeat(3, 1fr); } }
 .match > .sim-about { color: var(--on-dark-2); }
 .match > .sim-about strong { color: var(--on-dark); }
+
+/* Final refinement: show more product above the fold */
+.hero { padding-top: clamp(36px, 4.6vw, 68px); }
+.hero h1 { max-width: 30ch; }
+.hero .lead { margin-top: 18px; }
+.hero-stage { margin-top: clamp(28px, 3.6vw, 44px); }
+/* Window bars on dark sections sit on a light bar: keep the label readable. */
+.dark .shot-bar span { color: var(--muted); }

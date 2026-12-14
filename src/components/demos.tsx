@@ -9,8 +9,8 @@ const STEPS = [
   { title: 'Sale', body: 'A cashier completes an order at the counter.', record: 'Order · payment · receipt' },
   { title: 'Stock movement', body: 'The sale is written to the stock ledger for that branch.', record: 'Movement · Sale' },
   { title: 'Purchase need', body: 'Something runs low. A suggestion or a request says so.', record: 'Requisition' },
-  { title: 'Supplier order', body: 'The need becomes an approved purchase order.', record: 'Purchase order' },
-  { title: 'Goods received', body: 'The delivery is recorded: received and rejected.', record: 'Goods receipt' },
+  { title: 'Supplier order', body: 'The order is tracked from sent to received, with the amount due.', record: 'Purchase order' },
+  { title: 'Goods received', body: 'Each line records quantity ordered, received and rejected.', record: 'Goods receipt' },
   { title: 'Bill matched', body: 'The bill is checked against order and receipt. A mismatch is held for review.', record: 'Vendor invoice' },
 ];
 

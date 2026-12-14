@@ -286,6 +286,51 @@
     ],
     "source": "50-current-invoice-templates.png"
   },
+  "vendors": {
+    "width": 1148,
+    "height": 814,
+    "widths": [
+      640,
+      1148
+    ],
+    "source": "31-current-vendors.png"
+  },
+  "attendance": {
+    "width": 1148,
+    "height": 814,
+    "widths": [
+      640,
+      1148
+    ],
+    "source": "68-current-attendance.png"
+  },
+  "pm-board": {
+    "width": 1148,
+    "height": 814,
+    "widths": [
+      640,
+      1148
+    ],
+    "source": "72-current-pm-board.png"
+  },
+  "unit-costs": {
+    "width": 1148,
+    "height": 814,
+    "widths": [
+      640,
+      1148
+    ],
+    "source": "22-current-unit-costs.png"
+  },
+  "tax-rates": {
+    "width": 1148,
+    "height": 814,
+    "widths": [
+      640,
+      1148
+    ],
+    "source": "18-current-tax-rates.png"
+  },
   "dashboard-mobile": {
     "width": 374,
     "height": 458,
@@ -504,5 +549,45 @@
       756
     ],
     "source": "50-current-invoice-templates.png"
+  },
+  "vendors-mobile": {
+    "width": 616,
+    "height": 564,
+    "widths": [
+      616
+    ],
+    "source": "31-current-vendors.png"
+  },
+  "attendance-mobile": {
+    "width": 616,
+    "height": 564,
+    "widths": [
+      616
+    ],
+    "source": "68-current-attendance.png"
+  },
+  "pm-board-mobile": {
+    "width": 616,
+    "height": 564,
+    "widths": [
+      616
+    ],
+    "source": "72-current-pm-board.png"
+  },
+  "unit-costs-mobile": {
+    "width": 616,
+    "height": 564,
+    "widths": [
+      616
+    ],
+    "source": "22-current-unit-costs.png"
+  },
+  "tax-rates-mobile": {
+    "width": 616,
+    "height": 564,
+    "widths": [
+      616
+    ],
+    "source": "18-current-tax-rates.png"
   }
 }
