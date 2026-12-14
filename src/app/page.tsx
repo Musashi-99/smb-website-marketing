@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { CtaBand, DemoNote, SectionHead } from '@/components/blocks';
 import { Cta } from '@/components/Cta';
 import { BranchSwitcher, RoleSwitcher, ThreeWayMatch, Workflow } from '@/components/demos';
 import { Arrow } from '@/components/icons';
 import { Reveal } from '@/components/Reveal';
+import { WatchTabs } from '@/components/SimLazy';
 import { meta } from '@/components/seo';
 import { Shot } from '@/components/Shot';
 import { getStarted } from '@/config/cta';
@@ -30,8 +32,17 @@ export default function Home() {
       <section className="hero">
         <div className="wrap">
           <div className="hero-copy">
-            <h1>
-              Your counter, stockroom and books. <span>Finally in sync.</span>
+            <h1 aria-label="Your counter, stockroom and books. Finally in sync.">
+              <span aria-hidden="true" className="plain">
+                {['Your', 'counter,', 'stockroom', 'and', 'books.'].map((w, i) => (
+                  <Fragment key={w}><span className="w"><i style={{ ['--i' as string]: i }}>{w}</i></span>{' '}</Fragment>
+                ))}
+              </span>
+              <span aria-hidden="true" className="sync">
+                {['Finally', 'in', 'sync.'].map((w, i) => (
+                  <Fragment key={w}><span className="w"><i style={{ ['--i' as string]: i + 5 }}>{w}</i></span>{' '}</Fragment>
+                ))}
+              </span>
             </h1>
             <p className="lead">
               Run sales, track inventory, manage purchasing and keep every branch connected with one workspace built for growing businesses.
@@ -41,9 +52,22 @@ export default function Home() {
               <Cta href="/product/" variant="secondary" event="cta_explore">Explore the platform</Cta>
             </div>
           </div>
-          <div className="hero-stage">
-            <Shot id="dashboard" priority sizes="(max-width: 1180px) 94vw, 1100px" label="Dashboard" alt="SMB Ops dashboard showing today's revenue, orders, average order value and cash in drawer for the Koramangala branch" />
-            <Shot id="session" frame="panel" className="hero-float" sizes="340px" alt="Cash reconciliation for a closed register session with expected and counted cash matching" />
+          <div className="hero-stage" data-live>
+            <div className="hero-main">
+              <div data-parallax="-26">
+                <Shot id="dashboard" priority sizes="(max-width: 1180px) 94vw, 1100px" label="Dashboard" alt="SMB Ops dashboard showing today's revenue, orders, average order value and cash in drawer for the Koramangala branch" />
+              </div>
+            </div>
+            <div className="hero-float">
+              <div data-parallax="-60">
+                <div className="hf">
+                  <Shot id="session" frame="panel" sizes="340px" alt="Cash reconciliation for a closed register session with expected and counted cash matching" />
+                </div>
+              </div>
+            </div>
+            <div className="hero-chip hero-chip-a" aria-hidden="true"><span className="hc"><i />Sale · ORD-0008 · $5.70</span></div>
+            <div className="hero-chip hero-chip-b" aria-hidden="true"><span className="hc"><i />Stock · Chocolate Cake Slice −1</span></div>
+            <div className="hero-chip hero-chip-c" aria-hidden="true"><span className="hc"><i />Low stock · reorder suggested</span></div>
           </div>
           <DemoNote>Actual product screens with sample demonstration data.</DemoNote>
         </div>
@@ -65,6 +89,15 @@ export default function Home() {
               ))}
             </ol>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="sec watch" aria-labelledby="watch">
+        <div className="wrap">
+          <SectionHead center id="watch" title="Watch it work.">
+            Four things your team does every day, replayed with the sample data from the product screens.
+          </SectionHead>
+          <WatchTabs />
         </div>
       </section>
 

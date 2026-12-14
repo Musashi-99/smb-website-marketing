@@ -7,6 +7,8 @@ import type { ReactNode } from 'react';
 import { JsonLd } from '@/components/blocks';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { Motion } from '@/components/Motion';
+import { MotionProvider } from '@/components/MotionProvider';
 import { site } from '@/config/site';
 
 export const metadata: Metadata = {
@@ -21,10 +23,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <a href="#main" className="skip">Skip to content</a>
-        <Header />
-        <main id="main" tabIndex={-1}>{children}</main>
-        <Footer />
+        <MotionProvider>
+          <a href="#main" className="skip">Skip to content</a>
+          <Header />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <Footer />
+          <Motion />
+        </MotionProvider>
         {site.url && (
           <JsonLd
             data={{

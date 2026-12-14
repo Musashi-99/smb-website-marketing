@@ -47,7 +47,11 @@ export function ContactForm() {
 
   if (state === 'sent') {
     return (
-      <div className="form form-done" role="status">
+      <div className="form form-done form-ok" role="status">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#16a34a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="28" cy="28" r="25" />
+          <path d="M17 29l8 8 14-16" />
+        </svg>
         <h2>Message sent.</h2>
         <p>Thank you. Your message was accepted and we will reply to the email address you gave.</p>
         <button type="button" className="btn btn-secondary" onClick={() => setState('idle')}>Send another</button>
@@ -100,7 +104,7 @@ export function ContactForm() {
           Leave this empty
           <input name="company_website" tabIndex={-1} autoComplete="off" />
         </label>
-        <button type="submit" className="btn btn-primary wide">{state === 'sending' ? 'Sending…' : 'Send message'}</button>
+        <button type="submit" className="btn btn-primary wide">{state === 'sending' ? (<><span className="spin" aria-hidden="true" />Sending…</>) : 'Send message'}</button>
       </fieldset>
       {state === 'error' && (
         <p className="notice notice-error" role="alert">

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { getStarted } from '@/config/cta';
 import { site } from '@/config/site';
@@ -100,7 +100,7 @@ export function Header() {
               </button>
               <AnimatePresence>
                 {open === g.id && (
-                  <motion.div
+                  <m.div
                     id={`menu-${g.id}`}
                     className={`menu menu-${g.id}`}
                     initial={reduce ? false : { opacity: 0, y: 6 }}
@@ -123,7 +123,7 @@ export function Header() {
                         {g.all.label} →
                       </Link>
                     )}
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>

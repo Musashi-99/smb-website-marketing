@@ -3,11 +3,11 @@ import { getStarted } from '@/config/cta';
 import { site, asset } from '@/config/site';
 import { Cta } from './Cta';
 
-export function SectionHead({ eyebrow, title, children, center = false }: { eyebrow?: string; title: string; children?: ReactNode; center?: boolean }) {
+export function SectionHead({ eyebrow, title, children, center = false, id }: { id?: string; eyebrow?: string; title: string; children?: ReactNode; center?: boolean }) {
   return (
     <header className={`head${center ? ' head-center' : ''}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {children && <p className="lead">{children}</p>}
     </header>
   );

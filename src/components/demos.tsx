@@ -1,5 +1,5 @@
 'use client';
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useInView, useReducedMotion } from 'framer-motion';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { track } from './analytics';
 import { Check, Cross, Dash } from './icons';
@@ -30,6 +30,16 @@ export function Workflow({ screens }: { screens: ReactNode[] }) {
     return () => clearTimeout(t);
   }, [playing, step]);
 
+  // The pinned scroll story on wide screens drives the step directly.
+  useEffect(() => {
+    const on = (e: Event) => {
+      setAuto(false);
+      setStep((e as CustomEvent<{ step: number }>).detail.step);
+    };
+    window.addEventListener('flow:scrub', on);
+    return () => window.removeEventListener('flow:scrub', on);
+  }, []);
+
   const choose = (i: number) => {
     setAuto(false);
     setStep(i);
@@ -57,7 +67,7 @@ export function Workflow({ screens }: { screens: ReactNode[] }) {
           <span>Record created</span> {STEPS[step].record}
         </p>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <m.div
             key={step}
             initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -65,7 +75,7 @@ export function Workflow({ screens }: { screens: ReactNode[] }) {
             transition={{ duration: 0.25 }}
           >
             {screens[step]}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
     </div>

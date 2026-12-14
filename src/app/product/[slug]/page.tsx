@@ -6,9 +6,22 @@ import { Arrow } from '@/components/icons';
 import { Reveal } from '@/components/Reveal';
 import { meta } from '@/components/seo';
 import { Shot } from '@/components/Shot';
+import { WatchSim } from '@/components/SimLazy';
+import type { SimKind } from '@/components/sims';
 import { products } from '@/content/products';
 
 export const dynamicParams = false;
+
+const WATCH: Record<string, { kind: SimKind; title: string; lead: string }> = {
+  'point-of-sale': { kind: 'pos', title: 'Watch a sale go through.', lead: 'Items, totals, cash and change, a receipt, and the stock it uses.' },
+  inventory: { kind: 'inventory', title: 'Watch stock run low, then recover.', lead: 'Sales draw a dish down, the low-stock flag appears, a reorder is suggested and a delivery restores it.' },
+  purchasing: { kind: 'purchasing', title: 'Watch a request become a matched bill.', lead: 'Requisition, order, delivery, stock and the three-way check, in order.' },
+  control: { kind: 'approvals', title: 'Watch an approval travel up.', lead: 'A request goes to a manager, then to the owner when it is over the limit.' },
+  'multi-branch': { kind: 'transfer', title: 'Watch stock move between branches.', lead: 'Both branches update at the right step, not before.' },
+  'reports-and-accounting': { kind: 'analytics', title: 'Watch the dashboard fill in.', lead: 'Revenue, orders and average order value come from the same records as the sales.' },
+  loyalty: { kind: 'loyalty', title: 'Watch a customer climb the tiers.', lead: 'Tiers by points, each with its own earning multiplier.' },
+  'online-selling': { kind: 'fulfilment', title: 'Watch an online order fulfilled.', lead: 'Orders from your storefront move across the fulfilment board.' },
+};
 export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
 
 type Props = { params: Promise<{ slug: string }> };
@@ -61,6 +74,15 @@ export default async function ProductPage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      {WATCH[p.slug] && (
+        <section className="sec watch" aria-labelledby="watch">
+          <div className="wrap">
+            <SectionHead center id="watch" title={WATCH[p.slug].title}>{WATCH[p.slug].lead}</SectionHead>
+            <WatchSim kind={WATCH[p.slug].kind} />
+          </div>
+        </section>
+      )}
 
       <section className="sec">
         <div className="wrap">
