@@ -29,3 +29,11 @@ Vercel works from `vercel.json`. For GitHub Pages, set Settings > Pages > Source
 ## Before launch
 
 Privacy and terms are placeholders awaiting approved text. The brand mark is temporary. Nothing in the product has been verified in production.
+
+## Branching
+
+- `main`: production. Pushing publishes the site. Always builds.
+- `develop`: integration branch for work in progress.
+- `feature/<topic>`, `fix/<topic>`, `docs/<topic>`: short-lived branches cut from `develop`, merged back by pull request.
+- Commit messages: imperative summary line, then a body saying what changed and why.
+- Releases are tagged `vMAJOR.MINOR.PATCH` on `main`.
