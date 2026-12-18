@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
+import { AiTeaser } from '@/components/ai/AiSection';
 import { CtaBand, DemoNote, SectionHead } from '@/components/blocks';
 import { Cta } from '@/components/Cta';
 import { BranchSwitcher, RoleSwitcher, ThreeWayMatch, Workflow } from '@/components/demos';
@@ -247,6 +248,8 @@ export default function Home() {
           <DemoNote>Sample screens from demonstration data. They show each step, not one continuous transaction.</DemoNote>
         </div>
       </section>
+
+      <AiTeaser />
 
       <section className="sec" aria-labelledby="who">
         <div className="wrap">

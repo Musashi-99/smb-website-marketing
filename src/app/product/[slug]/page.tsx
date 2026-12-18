@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AiSection } from '@/components/ai/AiSection';
 import { Breadcrumbs, CtaBand, DemoNote, PageHero, SectionHead } from '@/components/blocks';
 import { Arrow } from '@/components/icons';
 import { Reveal } from '@/components/Reveal';
@@ -83,6 +84,8 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <AiSection page={p.slug} />
 
       <section className="sec">
         <div className="wrap">

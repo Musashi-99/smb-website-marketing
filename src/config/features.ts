@@ -9,4 +9,6 @@ export const features = {
   invoiceParser: false,
   /** Name Tally / Xero / QuickBooks / Zoho / MYOB once the files are tested in those products. */
   namedAccountingExports: false,
+  /** Set true only when the AI features ship in the product. Until then they are labelled as a preview. */
+  aiLive: false,
 };

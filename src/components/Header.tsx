@@ -15,6 +15,7 @@ const groups = [
   { id: 'solutions', label: 'Solutions', links: solutionLinks, all: null },
 ];
 const plain = [
+  { href: '/ai/', label: 'AI' },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/security/', label: 'Security' },
   { href: '/faq/', label: 'FAQ' },

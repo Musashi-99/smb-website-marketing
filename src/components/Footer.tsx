@@ -5,7 +5,7 @@ import { BrandMark } from './icons';
 
 export function Footer() {
   const columns = [
-    { title: 'Product', links: [{ href: '/product/', label: 'Overview' }, ...productLinks] },
+    { title: 'Product', links: [{ href: '/product/', label: 'Overview' }, { href: '/ai/', label: 'AI features' }, ...productLinks] },
     { title: 'Solutions', links: solutionLinks },
     { title: 'Company', links: [{ href: '/pricing/', label: 'Pricing' }, { href: '/security/', label: 'Security' }, { href: '/faq/', label: 'FAQ' }, { href: '/contact/', label: 'Contact' }] },
     { title: 'Legal', links: [{ href: '/privacy/', label: 'Privacy' }, { href: '/terms/', label: 'Terms' }] },
